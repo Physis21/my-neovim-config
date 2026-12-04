@@ -108,6 +108,22 @@ Treesitter is written in C, but has interfaces for many languages.
     - `:Telescope git_commits` to fuzzy search git logs
     - `:Telescope git_branches` to fuzzy search git branches
 
+### Highlight groups
+
+[Great quickstart source for highlight groups](https://www.youtube.com/watch?v=CXVDfg3W9Jk).
+
+Check them using `:highlights`, or Telescope's `:Telescope highlights`.
+For instance, `comment` is a highlight group.
+
+The naming convention of highlight groups is important: check in the official docs
+if you have any doubt.
+
+VimScript can also be used for setting highlight groups, e.g
+
+```vim
+highlight @lsp.type.comment guifg=pink gui=italic
+```
+
 ## Misc info
 
 - The `./plugin/` folder simply executes the code in its lua files on nvim startup, without needing to `require` them in `./init.lua`.
