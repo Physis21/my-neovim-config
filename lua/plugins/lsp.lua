@@ -1,3 +1,7 @@
+-- Used to keep track of whether tests should be excluded or not from LSPs.
+-- See LspExcludeTests user command.
+local lsp_exclude_tests = false
+
 return {
   "neovim/nvim-lspconfig",
   dependencies = {
@@ -53,6 +57,19 @@ return {
     vim.lsp.config("*", {
       capabilities = vim.tbl_deep_extend("force", vim.lsp.protocol.make_client_capabilities(), require("cmp_nvim_lsp").default_capabilities()),
     })
+
+    vim.api.nvim_create_user_command("LspExcludeTests", function()
+      -- Only implemented for rust-analyzer for now
+      lsp_exclude_tests = not lsp_exclude_tests
+      local settings = { ["rust-analyzer"] = { references = { excludeTests = lsp_exclude_tests } } }
+      -- Servers started later read the config registered with vim.lsp.config.
+      vim.lsp.config("rust_analyzer", { settings = settings })
+      for _, client in ipairs(vim.lsp.get_clients({ name = "rust_analyzer" })) do
+        client.settings = vim.tbl_deep_extend("force", client.settings or {}, settings)
+        client:notify("workspace/didChangeConfiguration", { settings = client.settings })
+      end
+      vim.notify("rust-analyzer: tests " .. (lsp_exclude_tests and "excluded from" or "included in") .. " references")
+    end, { desc = "Toggle excluding tests from LSP references (gr)" })
 
     --  This function gets run when an LSP attaches to a particular buffer.
     --    That is to say, every time a new file is opened that is associated with
@@ -178,7 +195,15 @@ return {
       tinymist = {},
       csharp_ls = {},
       jdtls = {},
-      rust_analyzer = {},
+      rust_analyzer = {
+        settings = {
+          ["rust-analyzer"] = {
+            references = {
+              excludeTests = lsp_exclude_tests,
+            },
+          },
+        },
+      },
       bashls = {},
       clangd = {}, -- c & c++
       -- ts_ls = {},

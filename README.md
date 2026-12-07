@@ -86,6 +86,20 @@ Treesitter is written in C, but has interfaces for many languages.
 
   See other commands starting with `:SC` for `schema-companion`.
 
+### LSP
+
+Check your rust LSP configuration with
+
+```vim
+# live settings (can change)
+:lua print(vim.inspect(vim.lsp.get_clients({name = "rust_analyzer"})[1].settings))
+# settings from the config the client was started with
+:lua print(vim.inspect(vim.lsp.get_clients({name = "rust_analyzer"})[1].config.settings))
+```
+
+I added the `:LspExcludeTests` user command to exclude tests (currently only for rust).
+This is particularly useful when checking out repos with many tests.
+
 ### Git
 
 - Use git fugitive and [gitsigns](https://github.com/lewis6991/gitsigns.nvim) commands!
