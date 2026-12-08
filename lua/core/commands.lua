@@ -12,3 +12,9 @@ end, {
   nargs = 1,
   desc = "Delete all listed buffers with the given file extension",
 })
+
+vim.api.nvim_create_user_command("FoldTS", function()
+  vim.wo.foldlevel = 20
+  vim.wo.foldmethod = "expr"
+  vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+end, { desc = "Fold using treesitter expr" })

@@ -159,22 +159,28 @@ To disable a filetype plugin, run
 
 [Great ressource](https://www.youtube.com/watch?v=f_f08KnAJOQ)
 
-| Keymap | action                                                              |
-| ------ | ------------------------------------------------------------------- |
-| zf     | Create fold                                                         |
-| zR     | Open all folds                                                      |
-| zM     | Close all folds                                                     |
-| za     | Toggle fold under the cursor                                        |
-| zA     | Toggle all folds under the cursor                                   |
-| zo/zc  | open/close the fold under the cursor                                |
-| zi     | toggle folding                                                      |
-| zI     | Turn folding on or off in the window, keeping the fold definitions. |
+| Keymap | action                               |
+| ------ | ------------------------------------ |
+| zf     | Create fold                          |
+| zR     | Open all folds                       |
+| zM     | Close all folds                      |
+| za     | Toggle fold under the cursor         |
+| zA     | Toggle all folds under the cursor    |
+| zo/zc  | open/close the fold under the cursor |
+| zi     | toggle folding, keeping fold defs    |
 
 You can fold manually by running `:set foldmethod=manual`, then using the above commands
 (Visual block mode is helpful here).
 
 In the `.inp` `abaqus.vim` filetype plugin, fold methods are defined through `foldmethod=expr`,
 and setting `foldexpr=getline(v:lnum)[0]!=\"\*\"`.
+
+It is even more powerful to use treesitter for folding!
+
+```vim
+# I set this in the FoldTS command
+set foldlevel=20 foldmethod=expr foldexpr=v:lua.vim.treesitter.foldexpr()
+```
 
 ## Misc info
 
