@@ -107,6 +107,9 @@ Check your rust LSP configuration with
 I added the `:LspExcludeTests` user command to exclude tests (currently only for rust).
 This is particularly useful when checking out repos with many tests.
 
+The plugin `j-hui/fidget.nvim`, a dependency of `nvim-lspconfig` also shows useful info
+about LSPs while they analyze the code, blending in with the analyzed window.
+
 ### Git
 
 - Use git fugitive and [gitsigns](https://github.com/lewis6991/gitsigns.nvim) commands!
@@ -181,6 +184,12 @@ It is even more powerful to use treesitter for folding!
 # I set this in the FoldTS command
 set foldlevel=20 foldmethod=expr foldexpr=v:lua.vim.treesitter.foldexpr()
 ```
+
+### Keymaps
+
+Check the keymapping with `:map` or `:Telescope keymaps`.
+
+The plugin `folke/which-key` shows which key does what, when you start typing a multiple-char key map.
 
 ## Misc info
 
