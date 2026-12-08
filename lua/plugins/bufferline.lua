@@ -7,6 +7,11 @@ return {
   config = function()
     require("bufferline").setup({
       options = {
+        hover = {
+          enabled = true,
+          delay = 200,
+          reveal = { "close" },
+        },
         mode = "buffers", -- set to "tabs" to only show tabpages instead
         themable = true, -- allows highlight groups to be overriden i.e. sets highlights as default
         numbers = "none", -- | "ordinal" | "buffer_id" | "both" | function({ ordinal, id, lower, raise }): string,
@@ -20,14 +25,15 @@ return {
         max_name_length = 30,
         max_prefix_length = 30, -- prefix used when a buffer is de-duplicated
         tab_size = 21,
-        diagnostics = false,
+        diagnostics = "nvim_lsp",
         diagnostics_update_in_insert = false,
         color_icons = true,
         show_buffer_icons = true,
         show_buffer_close_icons = true,
         show_close_icon = true,
         persist_buffer_sort = true, -- whether or not custom sorted buffers should persist
-        separator_style = { "│", "│" }, -- | "thick" | "thin" | { 'any', 'any' },
+        -- separator_style = { "│", "│" }, -- | "thick" | "thin" | { 'any', 'any' },
+        separator_style = "slant",
         enforce_regular_tabs = true,
         always_show_bufferline = true,
         show_tab_indicators = false,

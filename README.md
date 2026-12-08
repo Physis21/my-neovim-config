@@ -29,6 +29,11 @@
   It needs extra native deps that are hard to set up on Windows.
 - `lua/core/options.lua`: `vim.o.shell` is set to `powershell.exe` on Windows only.
 
+## Where general ftplugins and other neovim base code lives
+
+Run `:echo $VIMRUNTIME` to see where the neovim runtime is.
+There, you can see the code for filetype plugins, indenting and other default behaviour.
+
 ## Info on some dependencies
 
 ### Treesitter
@@ -55,6 +60,8 @@ Treesitter is written in C, but has interfaces for many languages.
 > but not in Rust (automatic free on scope end) .
 
 ## Some handy commands & their context
+
+Restart your neovim with `:restart`.
 
 ### Code analysis
 
@@ -137,6 +144,37 @@ VimScript can also be used for setting highlight groups, e.g
 ```vim
 highlight @lsp.type.comment guifg=pink gui=italic
 ```
+
+### Filetype plugins
+
+Configuration for some filetypes live in `./after/ftplugin/`.
+
+For some filetypes, they can be bothersome (e.g `.inp` files).
+To disable a filetype plugin, run
+
+- Check your currently used filetype with `:set ft?`.
+- Check the fold method with `:verbose set foldmethod?`
+
+#### Folding
+
+[Great ressource](https://www.youtube.com/watch?v=f_f08KnAJOQ)
+
+| Keymap | action                                                              |
+| ------ | ------------------------------------------------------------------- |
+| zf     | Create fold                                                         |
+| zR     | Open all folds                                                      |
+| zM     | Close all folds                                                     |
+| za     | Toggle fold under the cursor                                        |
+| zA     | Toggle all folds under the cursor                                   |
+| zo/zc  | open/close the fold under the cursor                                |
+| zi     | toggle folding                                                      |
+| zI     | Turn folding on or off in the window, keeping the fold definitions. |
+
+You can fold manually by running `:set foldmethod=manual`, then using the above commands
+(Visual block mode is helpful here).
+
+In the `.inp` `abaqus.vim` filetype plugin, fold methods are defined through `foldmethod=expr`,
+and setting `foldexpr=getline(v:lnum)[0]!=\"\*\"`.
 
 ## Misc info
 
