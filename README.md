@@ -118,7 +118,7 @@ about LSPs while they analyze the code, blending in with the analyzed window.
     - `git add` files with `-` (you can visual select multiple files and add them)
     - `=` lets you see the commit changes, `<Enter>` to open the file
   - View diffs with `Gdiff` or `Gvdiff`:
-    - `Gvdiff <branch-name` allows comparisons with branches
+    - `Gvdiff <branch-name>` or `Gvdiff <commit>` allows comparisons with branches or commits
     - I mapped `[c` and `]c` to go to the previous and next change
       (from `gitsigns`'s default config)
   - `:Gwrite` git adds the file
@@ -198,4 +198,4 @@ The plugin `folke/which-key` shows which key does what, when you start typing a 
 - `o` and `x` modes refer to `Operator-pending` and `mapmode-x`. Check them out with neovim's help.
 - I added the LSP `mdx_analyzer` for MDX files ([for docusaurus](https://docusaurus.io/)), but they don't seem well-accepted.
   By default, neovim does'nt recognize the .mdx filetype and neither does treesitter, so I use the markdown grammar for MDX files.
-- Restart a broken LSP with `:lsp restart` or `:LspRestart` (specific to `nvim-lspconfig`)
+- Restart a broken LSP with `:lsp restart`
